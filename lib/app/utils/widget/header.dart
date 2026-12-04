@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:get/state_manager.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:task_management_app/app/routes/app_pages.dart';
+import 'package:task_management_app/app/utils/style/AppColors.dart';
 
 class Header extends StatelessWidget {
   const new({
@@ -17,7 +18,7 @@ class Header extends StatelessWidget {
         padding: const EdgeInsets.only(
           left: 40,
           right: 40,
-          top: 30,
+          top: 25,
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -29,14 +30,14 @@ class Header extends StatelessWidget {
                   'Task Management',
                   style: TextStyle(
                     fontSize: 30,
-                    color: Colors.grey,
+                    color: AppColors.PrimaryText,
                   ),
                 ),
                 Text(
                   'Manage your task made easy with your friends',
                   style: TextStyle(
                     fontSize: 15,
-                    color: Colors.grey,
+                    color: AppColors.PrimaryText,
                   ),
                 ),
               ],
@@ -62,10 +63,10 @@ class Header extends StatelessWidget {
                   ),
                   prefixIcon: Icon(
                     Icons.search,
-                    color: Colors.grey,
+                    color: AppColors.PrimaryText,
                   ),
                   hintText: 'Search tasks...',
-                  hintStyle: TextStyle(color: Colors.grey),
+                  hintStyle: TextStyle(color: AppColors.PrimaryText),
                 ),
               ),
             ),
@@ -73,7 +74,7 @@ class Header extends StatelessWidget {
             Icon(
               Ionicons.notificationsOutline,
               size: 30,
-              color: Colors.grey,
+              color: AppColors.PrimaryText,
             ),
             SizedBox(width: 20),
             GestureDetector(
@@ -97,13 +98,13 @@ class Header extends StatelessWidget {
                 children: [
                   Text(
                     "Sign Out",
-                    style: TextStyle(color: Colors.grey),
+                    style: TextStyle(color: AppColors.PrimaryText, fontSize: 20),
                   ),
                   SizedBox(width: 5),
                   Icon(
                     Ionicons.logOutOutline,
                     size: 30,
-                    color: Colors.grey,
+                    color: AppColors.PrimaryText,
                   ),
                 ],
               ),

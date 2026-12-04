@@ -23,26 +23,31 @@ class AppPages {
       name: _Paths.HOME,
       page: () =>  HomeView(),
       binding: HomeBinding(),
+      transition: Transition.noTransition,
+      // transitionDuration: Duration(seconds: 20)
     ),
     GetPage(
       name: _Paths.LOGIN,
-      page: () => const LoginView(),
+      page: () => LoginView(),
       binding: LoginBinding(),
     ),
     GetPage(
       name: _Paths.TASK,
-      page: () => const TaskView(),
+      page: () => TaskView(),
       binding: TaskBinding(),
+      transition: Transition.noTransition,
     ),
     GetPage(
       name: _Paths.FRIENDS,
-      page: () => const FriendsView(),
+      page: () => FriendsView(),
       binding: FriendsBinding(),
+      transition: Transition.noTransition,
     ),
     GetPage(
       name: _Paths.PROFILE,
-      page: () => const ProfileView(),
+      page: () => ProfileView(),
       binding: ProfileBinding(),
+      transition: Transition.noTransition,
     ),
   ];
 }

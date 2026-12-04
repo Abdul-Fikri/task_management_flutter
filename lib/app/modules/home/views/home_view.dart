@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
-import 'package:ionicons/ionicons.dart';
 import 'package:task_management_app/app/utils/style/AppColors.dart';
 
 import 'package:task_management_app/app/utils/widget/header.dart';
+import 'package:task_management_app/app/utils/widget/headerMobile.dart';
 import 'package:task_management_app/app/utils/widget/sideBar.dart';
 
 import '../controllers/home_controller.dart';
@@ -27,61 +27,10 @@ class HomeView extends GetView<HomeController> {
               children: [
                 !context.isPhone
                     ? Header()
-                    : Container(
-                        padding: EdgeInsets.all(20),
-                        child: Row(
-                          children: [
-                            IconButton(
-                              onPressed: () {
-                                _drawerKey.currentState!.openDrawer();
-                              },
-                              icon: Icon(
-                                Ionicons.menu,
-                                color: AppColors.PrimaryText,
-                              ),
-                            ),
-                            SizedBox(width: 15),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                Text(
-                                  'Task Management',
-                                  style: TextStyle(
-                                    fontSize: 20,
-                                    color: AppColors.PrimaryText,
-                                  ),
-                                ),
-                                Text(
-                                  'Manage your task made easy with your friends',
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    color: AppColors.PrimaryText,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            Spacer(),
-                            Icon(
-                              Ionicons.notificationsOutline,
-                              size: 30,
-                              color: AppColors.PrimaryText,
-                            ),
-                            SizedBox(width: 15),
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(30),
-                              child: CircleAvatar(
-                                backgroundColor: Colors.amber,
-                                radius: 25,
-                                foregroundImage: NetworkImage(
-                                  'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRz5pUStayl1kQyeypoebU55S0w8BhAPg0l_ynzc2UaSaz4IJmlIBAqsWg&s=10',
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+                    : HeaderMobile(drawerKey: _drawerKey),
                 Expanded(
                   child: Container(
+                    width: double.infinity,
                     padding: EdgeInsets.all(50),
                     margin: !context.isPhone
                         ? EdgeInsets.all(10)
@@ -92,6 +41,67 @@ class HomeView extends GetView<HomeController> {
                       borderRadius: !context.isPhone
                           ? BorderRadius.circular(50)
                           : BorderRadius.circular(30),
+                    ),
+                    child: Column(
+                      children: [
+                        Text(
+                          "My Task",
+                          style: TextStyle(
+                            color: AppColors.PrimaryText,
+                            fontSize: 30,
+                          ),
+                        ),
+                        SizedBox(height: 20),
+                        SizedBox(
+                          height: 100,
+                          child: ListView(
+                            scrollDirection: Axis.horizontal,
+                            shrinkWrap: true,
+                            children: [
+                              Container(
+                                width: 400,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(20),
+                                  color: Colors.brown,
+                                ),
+                                padding: EdgeInsets.all(20),
+                                child: Column(
+                                  children: [
+                                    Row(
+                                      children: [
+                                        ClipRRect(
+                                          borderRadius: BorderRadius.circular(
+                                            25,
+                                          ),
+                                          child: CircleAvatar(
+                                            backgroundColor: Colors.amber,
+                                            radius: 20,
+                                            foregroundImage: NetworkImage(
+                                              'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRz5pUStayl1kQyeypoebU55S0w8BhAPg0l_ynzc2UaSaz4IJmlIBAqsWg&s=10',
+                                            ),
+                                          ),
+                                        ),
+                                        ClipRRect(
+                                          borderRadius: BorderRadius.circular(
+                                            25,
+                                          ),
+                                          child: CircleAvatar(
+                                            backgroundColor: Colors.amber,
+                                            radius: 20,
+                                            foregroundImage: NetworkImage(
+                                              'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRz5pUStayl1kQyeypoebU55S0w8BhAPg0l_ynzc2UaSaz4IJmlIBAqsWg&s=10',
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),

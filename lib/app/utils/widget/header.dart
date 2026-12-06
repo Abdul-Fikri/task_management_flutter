@@ -6,19 +6,19 @@ import 'package:task_management_app/app/routes/app_pages.dart';
 import 'package:task_management_app/app/utils/style/AppColors.dart';
 
 class Header extends StatelessWidget {
-  const new({super.key});
+  const Header({super.key});
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: Get.height * 0.1,
+      height: 100,
       child: Padding(
         padding: const EdgeInsets.only(left: 40, right: 40, top: 25),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'Task Management',
@@ -30,9 +30,9 @@ class Header extends StatelessWidget {
                 ),
               ],
             ),
-            Spacer(flex: 1),
+            SizedBox(width: 30),
             Expanded(
-              flex: 1,
+              
               child: TextField(
                 decoration: InputDecoration(
                   filled: true,
